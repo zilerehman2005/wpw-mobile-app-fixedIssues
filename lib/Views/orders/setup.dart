@@ -240,8 +240,9 @@ class _SetupState extends State<Setup> {
                                   ? Styles.inputBasicsIos
                                   : Styles.inputBasicsAndroid.copyWith(
                                       hintText: 'Size',
-                                      contentPadding: EdgeInsets.symmetric(
-                                          vertical: 10, horizontal: 10),
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                              vertical: 10, horizontal: 10),
                                       hintStyle: const TextStyle(
                                           color: Colors.black45, fontSize: 14),
                                       fillColor: apartmentSize.text.isNotEmpty
@@ -514,7 +515,8 @@ class _SetupState extends State<Setup> {
                               const SizedBox(
                                 width: 10,
                               ),
-                              Expanded(
+                              Flexible(
+                                fit: FlexFit.loose,
                                 child: GestureDetector(
                                   onTap: () {
                                     setState(() {
@@ -526,6 +528,7 @@ class _SetupState extends State<Setup> {
                                   },
                                   child: Container(
                                     height: 45,
+                                    padding: EdgeInsets.only(left: 5, right: 5),
                                     decoration: BoxDecoration(
                                         color: numberOfBedrooms == 'More than 4'
                                             ? const Color(0xffe5e5e5)
@@ -539,20 +542,23 @@ class _SetupState extends State<Setup> {
                                         borderRadius:
                                             BorderRadius.circular(15)),
                                     child: Center(
-                                      child: Text(
-                                        'More than 4',
-                                        style: TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: numberOfBedrooms ==
-                                                    'More than 4'
-                                                ? FontWeight.bold
-                                                : FontWeight.normal,
-                                            color: Color(0x80000000)),
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          'More than 4',
+                                          style: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: numberOfBedrooms ==
+                                                      'More than 4'
+                                                  ? FontWeight.bold
+                                                  : FontWeight.normal,
+                                              color: Color(0x80000000)),
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
-                              )
+                              ),
                             ],
                           ),
                         const SizedBox(
@@ -681,8 +687,6 @@ class _SetupState extends State<Setup> {
                         TypeAheadField<String>(
                           suggestionsCallback: (search) =>
                               locationsController.getAddressPredictions(search),
-
-
                           builder: (context, controller, focusNode) {
                             return TextFormField(
                               style: location.text.isNotEmpty &&
@@ -693,7 +697,6 @@ class _SetupState extends State<Setup> {
                               maxLines: 4,
                               controller: location,
                               focusNode: focusNode,
-
                               decoration: Platform.isIOS
                                   ? Styles.inputBasicsIos
                                   : Styles.inputBasicsAndroid.copyWith(
@@ -726,11 +729,9 @@ class _SetupState extends State<Setup> {
                               title: Text(city),
                             );
                           },
-
                           onSelected: (city) {
                             location.text = city;
                           },
-
                           emptyBuilder: (context) => SizedBox(),
                         ),
                         const SizedBox(
@@ -824,8 +825,8 @@ class _SetupState extends State<Setup> {
                                   .setLocationAreas(dubai['areas']);
                               packageController
                                   .setLocationAreas(dubai['areas']);
-                              packageController.setProjectLocation(
-                                  location.text);
+                              packageController
+                                  .setProjectLocation(location.text);
                               packageController
                                   .setStartDate(dateController.text);
                               packageController.setColorToPick(1);
